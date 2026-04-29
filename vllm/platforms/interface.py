@@ -45,6 +45,7 @@ class PlatformEnum(enum.Enum):
     CPU = enum.auto()
     OOT = enum.auto()
     UNSPECIFIED = enum.auto()
+    TXPU = enum.auto()
 
 
 class CpuArchEnum(enum.Enum):
@@ -174,6 +175,9 @@ class Platform:
 
     def is_out_of_tree(self) -> bool:
         return self._enum == PlatformEnum.OOT
+
+    def is_txpu(self) -> bool:
+        return self._enum == PlatformEnum.TXPU
 
     def is_unspecified(self) -> bool:
         return self._enum == PlatformEnum.UNSPECIFIED

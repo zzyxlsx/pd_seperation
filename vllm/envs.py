@@ -490,6 +490,11 @@ def get_env_or_set_default(
 logger = logging.getLogger(__name__)
 
 environment_variables: dict[str, Callable[[], Any]] = {
+    # ================== TxpuPlatform (dry-run / trace mode) ==================
+    # Set to "1" to activate TxpuPlatform: all custom ops emit optrace lines
+    # instead of executing real CUDA kernels.
+    "VLLM_TXPU_DRY_RUN": lambda: os.getenv("VLLM_TXPU_DRY_RUN", "0") == "1",
+
     # ================== Installation Time Env Vars ==================
     # Target device of vLLM, supporting [cuda (by default),
     # rocm, cpu]

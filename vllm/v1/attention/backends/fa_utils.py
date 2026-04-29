@@ -15,7 +15,7 @@ logger = init_logger(__name__)
 # consistent behavior (similar to IS_AITER_FOUND in _aiter_ops.py).
 _ROCM_FLASH_ATTN_AVAILABLE = False
 
-if current_platform.is_cuda():
+if current_platform.is_cuda() or current_platform.is_txpu():
     from vllm._custom_ops import reshape_and_cache_flash
     from vllm.vllm_flash_attn import (  # type: ignore[attr-defined]
         flash_attn_varlen_func,
@@ -207,8 +207,8 @@ def is_flash_attn_varlen_func_available() -> bool:
     Returns:
         bool: True if a working flash_attn_varlen_func implementation is available.
     """
-    if current_platform.is_cuda() or current_platform.is_xpu():
-        # CUDA and XPU always have flash_attn_varlen_func available
+    if current_platform.is_cuda() or current_platform.is_xpu() or current_platform.is_txpu():
+        # CUDA, XPU and TXPU always have flash_attn_varlen_func available
         return True
 
     if current_platform.is_rocm():

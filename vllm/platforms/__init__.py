@@ -211,6 +211,12 @@ builtin_platform_plugins = {
 
 
 def resolve_current_platform_cls_qualname() -> str:
+    import os
+    # txpu dry-run takes priority over all other platform detection
+    if os.environ.get("VLLM_TXPU_DRY_RUN", "0") == "1":
+        logger.debug("txpu dry-run platform activated via VLLM_TXPU_DRY_RUN=1.")
+        return "vllm.platforms.txpu.TxpuPlatform"
+
     platform_plugins = load_plugins_by_group(PLATFORM_PLUGINS_GROUP)
 
     activated_plugins = []
